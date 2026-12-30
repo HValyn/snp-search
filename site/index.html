@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src https://api.platform.opentargets.org https://www.ebi.ac.uk https://rest.ensembl.org; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SNP Search</title>
+<meta name="description" content="Look up human genetic variants by rsID: gene, frequency, GWAS traits, likely genes and ClinVar records. Free, with no sign-up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23233876'/><path d='M10 5c0 11 12 11 12 22M22 5c0 11-12 11-12 22M12 10h8M12 22h8' fill='none' stroke='white' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1><a href="#">SNP Search</a></h1>
+  <p>What public databases know about a human genetic variant, on one page.</p>
+  <form id="form">
+    <label for="ids">One rsID, or a list of up to 50</label>
+    <div class="row">
+      <textarea id="ids" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="rs7903146"></textarea>
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p class="examples">Try
+    <a href="#rs7903146">rs7903146</a> (type 2 diabetes),
+    <a href="#rs429358">rs429358</a> (<i>APOE</i>),
+    <a href="#rs4988235">rs4988235</a> (lactose tolerance) or
+    <a href="#rs7903146,rs429358,rs4988235,rs1800562,rs334,rs6025">a list of six</a>.</p>
+</header>
+<noscript><p class="message">This page needs JavaScript to ask the databases.</p></noscript>
+<p id="status" class="message" role="status" hidden></p>
+<main id="results" tabindex="-1"></main>
+<footer>
+  <p><strong>For research and learning only.</strong> Not medical advice, and not for diagnosis or treatment decisions.</p>
+  <p>Your search goes from your browser straight to <a href="https://platform.opentargets.org">Open Targets</a> <span id="version"></span> and, for IDs it does not hold, to <a href="https://www.ebi.ac.uk/gwas/">GWAS Catalog</a> and <a href="https://www.ensembl.org">Ensembl</a>. This site has no server and stores nothing. Open Targets brings together data from GWAS Catalog, <a href="https://www.ncbi.nlm.nih.gov/clinvar/">ClinVar</a>, <a href="https://gnomad.broadinstitute.org">gnomAD</a>, FinnGen and others. Positions are on GRCh38.</p>
+  <p><a href="https://github.com/HValyn/snp-search">Code and methods</a></p>
+</footer>
+</body>
+</html>
