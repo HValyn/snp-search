@@ -20,6 +20,8 @@ Type an rsID and see what public databases know about that human genetic variant
 
 Paste up to 50 rsIDs to get one table, which you can download as CSV. Every search has its own link, so you can share a result.
 
+Need thousands of variants, or data that must stay on your computer? See [SNP Explorer](https://github.com/HValyn/snp-explorer).
+
 ## Where the answers come from
 
 | Source | Used for |
